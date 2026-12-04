@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="İlmek — örgü ve tığ işi araç kutusu. Ücretsiz, reklamsız, internetsiz.">
+  <meta name="theme-color" content="#fbf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1614" media="(prefers-color-scheme: dark)">
+  <title>İlmek</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#app" data-i18n="nav.skip">Skip to content</a>
+  <header class="site-header"></header>
+  <main id="app" tabindex="-1"></main>
+  <div class="boot-error" hidden lang="en">
+    <p class="note" id="boot-text" data-i18n="common.bootFailed">İlmek could not start. Check your connection and try again.</p>
+    <button class="button" type="button" aria-describedby="boot-text" data-i18n="common.retry">Try again</button>
+  </div>
+  <footer class="site-footer"></footer>
+  <script type="module" src="js/ui/app.js"></script>
+</body>
+</html>

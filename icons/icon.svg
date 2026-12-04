@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="İlmek">
+  <title>İlmek</title>
+  <rect width="512" height="512" rx="112" fill="#b4552f"/>
+  <circle cx="256" cy="256" r="150" fill="#fbf7f2"/>
+  <g fill="none" stroke="#b4552f" stroke-width="18" stroke-linecap="round">
+    <path d="M148 170c84 2 172 50 220 128"/>
+    <path d="M118 238c92 6 178 54 228 136"/>
+    <path d="M132 308c78 8 150 50 192 108"/>
+    <path d="M172 132c-34 46-46 104-40 160 6 54 30 100 66 136"/>
+  </g>
+  <path d="M394 372c24 22 32 46 24 72" fill="none" stroke="#fbf7f2" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="418" cy="446" r="16" fill="#fbf7f2"/>
+</svg>

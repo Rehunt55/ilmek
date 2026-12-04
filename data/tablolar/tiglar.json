@@ -1,0 +1,24 @@
+{
+  "tur": "crochet",
+  "birim": "mm",
+  "not": "Sabit test noktaları: ABD G-6 = 4,0 mm ve ABD H-8 = 5,0 mm. Diğer satırlar ajan tarafından derlendi, insan doğrulaması bekliyor. Japon tığ numaraları bu tabloya alınmadı; çeliğe özel numaralandırma ayrı bir ölçektir.",
+  "kayitlar": [
+    { "mm": 2, "uk": "14", "dogrulama": "ajan", "not": "emin değilim" },
+    { "mm": 2.25, "us": "B-1", "uk": "13", "dogrulama": "ajan" },
+    { "mm": 2.5, "us": "C-2", "uk": "12", "dogrulama": "ajan", "not": "C-2 bazı tablolarda 2,75 mm; emin değilim" },
+    { "mm": 3, "uk": "11", "dogrulama": "ajan" },
+    { "mm": 3.25, "us": "D-3", "uk": "10", "dogrulama": "ajan" },
+    { "mm": 3.5, "us": "E-4", "uk": "9", "dogrulama": "ajan" },
+    { "mm": 3.75, "us": "F-5", "dogrulama": "ajan", "not": "eski İngiliz karşılığı emin değilim" },
+    { "mm": 4, "us": "G-6", "uk": "8", "dogrulama": "ajan" },
+    { "mm": 4.5, "uk": "7", "dogrulama": "ajan" },
+    { "mm": 5, "us": "H-8", "uk": "6", "dogrulama": "ajan" },
+    { "mm": 5.5, "us": "I-9", "uk": "5", "dogrulama": "ajan" },
+    { "mm": 6, "us": "J-10", "uk": "4", "dogrulama": "ajan" },
+    { "mm": 6.5, "us": "K-10.5", "uk": "3", "dogrulama": "ajan" },
+    { "mm": 7, "uk": "2", "dogrulama": "ajan" },
+    { "mm": 8, "us": "L-11", "uk": "0", "dogrulama": "ajan" },
+    { "mm": 9, "us": "M/N-13", "uk": "00", "dogrulama": "ajan" },
+    { "mm": 10, "us": "N/P-15", "uk": "000", "dogrulama": "ajan" }
+  ]
+}

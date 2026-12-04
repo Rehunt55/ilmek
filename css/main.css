@@ -1,0 +1,1286 @@
+:root {
+  --bg: #fbf7f2;
+  --surface: #ffffff;
+  --surface-soft: #f4ece2;
+  --text: #2b2320;
+  --muted: #554a43;
+  --accent: #8b4123;
+  --on-accent: #ffffff;
+  --accent-soft: #f6e2d7;
+  --border: #e6dbcf;
+  /* Interactive edges (fields, buttons, state markers) keep 3:1 against every surface;
+     the soft token above is reserved for grouping lines that carry no control. */
+  --border-strong: #8a7a70;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgb(43 35 32 / 6%), 0 8px 24px rgb(43 35 32 / 6%);
+  --max-width: 68rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1614;
+    --surface: #241f1c;
+    --surface-soft: #2e2723;
+    --text: #f3ece5;
+    --muted: #c2b3a8;
+    --accent: #f49a72;
+    --on-accent: #231a15;
+    --accent-soft: #3a2a22;
+    --border: #3c332e;
+    --border-strong: #a39388;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  /* Long translated words and pasted rows wrap instead of forcing the page sideways. */
+  overflow-wrap: break-word;
+}
+
+/* Never let media push the page wider than the phone screen. */
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Keyboard users can jump straight past the header. Hidden off the top of the page until
+   it takes focus, so it costs nothing visually but is the very first tab stop. */
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 0.75rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.site-header__mark {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.site-header__nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.site-header__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header__nav a:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.site-header__nav a[aria-current="page"] {
+  background: var(--surface-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.site-header__side {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang__icon {
+  position: absolute;
+  left: 0.75rem;
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.lang__select {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem 0.375rem 2.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  /* 16px keeps iOS from zooming the page when the menu is opened. */
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.lang__select:hover {
+  border-color: var(--accent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#app {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 3rem;
+}
+
+/* The skip link lands on #app. No rule may hide that focus: the general
+   `:focus-visible` ring above is the visible cue, and it only appears for keyboard users. */
+
+.hero {
+  padding: 1rem 0 1.5rem;
+}
+
+.hero__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+.hero__intro {
+  margin: 0;
+  /* 40rem stays at or under 80 characters even when the phone rule drops the font to 16px. */
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.group {
+  margin-top: 1.75rem;
+}
+
+.group__title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+}
+
+@media (min-width: 34rem) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 56rem) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-height: 8.5rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.card__icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.card__title {
+  font-weight: 650;
+  font-size: 1.125rem;
+}
+
+.card__desc {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.badge {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.page {
+  padding: 1rem 0;
+}
+
+.page__body {
+  max-width: 40rem;
+  color: var(--text);
+  font-size: 1.0625rem;
+}
+
+.page__section {
+  max-width: 40rem;
+  margin-top: 1.75rem;
+}
+
+.page__section-title {
+  margin: 0 0 0.375rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.page__section .page__body {
+  margin: 0;
+}
+
+.note {
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.calc {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 34rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.calc__fields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 34rem) {
+  .calc__fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.375rem;
+}
+
+/* display:flex above would otherwise beat the hidden attribute. */
+.field[hidden] {
+  display: none;
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.field__input:hover {
+  border-color: var(--accent);
+}
+
+.field__hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.field__input--textarea {
+  min-height: 9rem;
+  resize: vertical;
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* A piece of a pasted row or recipe; the --unknown modifier marks what was kept unfound. */
+.seg {
+  padding: 0 0.125rem;
+  border-radius: 4px;
+  background: transparent;
+  font-weight: 600;
+}
+
+/* A piece the dictionary did not recognise: kept as written, but visibly marked. */
+.seg--unknown {
+  border-bottom: 2px dotted var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* One parsed step. The transparent border keeps every row the same height, so a step does
+   not jump when the --suspect modifier marks it. */
+.check__step {
+  border: 2px solid transparent;
+}
+
+/* The list of parsed steps; it reuses the calculator list look. */
+.check__steps {
+  list-style: none;
+  padding: 0;
+}
+
+/* A step that could account for a stitch-count mismatch: kept in the list, marked. */
+.check__step--suspect {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.translated__list {
+  margin-bottom: 0.25rem;
+}
+
+.translated__text {
+  margin: 0;
+}
+
+.button {
+  align-self: flex-start;
+  min-height: 3rem;
+  padding: 0.625rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(0.95);
+}
+
+.button--secondary {
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.calc__result:empty {
+  display: none;
+}
+
+.printable__head {
+  margin-bottom: 0.75rem;
+}
+
+.printable__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.printable__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.calc__total {
+  margin: 0 0 0.5rem;
+  font-weight: 650;
+}
+
+.calc__text {
+  margin: 0 0 0.5rem;
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.calc__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.calc__list {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.375rem;
+}
+
+.calc__list li {
+  padding: 0.625rem 0.875rem;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+.calc__error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+.table-block {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  /* On a narrow screen the table scrolls inside its own box; the page never widens. */
+  overflow-x: auto;
+}
+
+/* Shown only where the sideways scroll is real, so a desktop reader is not told about it. */
+.scroll-hint {
+  display: none;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.size-table th,
+.size-table td {
+  padding: 0.75rem 0.875rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.size-table thead th {
+  background: var(--surface-soft);
+  font-size: 0.9375rem;
+}
+
+.size-table tbody tr:last-child th,
+.size-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.size-table td:last-child {
+  white-space: nowrap;
+}
+
+.size-table__num {
+  display: inline-block;
+  min-width: 1.5rem;
+  margin-right: 0.375rem;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-weight: 650;
+  text-align: center;
+}
+
+.size-table tr.is-match td {
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+
+.counter-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+  margin-top: 1.25rem;
+}
+
+.counter-list:empty {
+  display: none;
+}
+
+.counter {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.counter--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.counter__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The keyboard hint under a counter; the note style provides the look. */
+.counter__hint {
+  margin: 0;
+}
+
+.counter__badge {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 650;
+  white-space: nowrap;
+  /* A long translated badge clips instead of pushing the row sideways. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The badge repeats the active state that the count's live region already announces, so the
+   span carries no text of its own: the visible word is drawn from the data-badge attribute.
+   Nothing is exposed to assistive technology, and no aria-hidden marker is needed. The
+   attribute selector wins over the class's own display so the hidden badge really vanishes. */
+.counter__badge::after {
+  content: attr(data-badge);
+}
+
+.counter__badge[hidden] {
+  display: none;
+}
+
+.counter__name-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.counter__name {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.counter__name:hover,
+.counter__name:focus {
+  border-color: var(--border-strong);
+  background: var(--bg);
+}
+
+.counter__count {
+  min-width: 3.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.counter__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.counter__step {
+  min-width: 3.75rem;
+  min-height: 3rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.counter__step:hover {
+  border-color: var(--accent);
+}
+
+.counter__link {
+  min-height: 3rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.counter__link:hover {
+  color: var(--text);
+}
+
+.counter__link[data-action="remove"] {
+  margin-left: auto;
+}
+
+.how {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+
+.how summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.how p {
+  /* One em of air between explanation paragraphs, so readers who widen spacing keep them
+     apart. */
+  margin: 0.25rem 0 1em;
+  color: var(--muted);
+}
+
+/* Phones in portrait (up to 30rem = 480px). The same content, tighter: smaller page
+   padding, a slightly smaller heading and table padding, and cards that no longer
+   reserve desktop height. Nothing here hides a tool or shrinks a touch target. */
+@media (max-width: 30rem) {
+  .site-header { padding: 0.75rem 1rem; gap: 0.5rem; }
+  .site-header__nav a { padding: 0.5rem 0.625rem; }
+  .lang__select { max-width: 11rem; }
+  #app { padding: 0.25rem 1rem 2.5rem; }
+  .site-footer { padding: 1.25rem 1rem 1.75rem; }
+  .hero { padding: 0.75rem 0 1.25rem; }
+  .hero__title { font-size: clamp(1.5rem, 7vw, 1.875rem); }
+  .hero__intro { font-size: 1rem; }
+  .cards { gap: 0.75rem; }
+  .card { min-height: 2.75rem; padding: 1rem; }
+  .calc { padding: 1rem; gap: 1rem; border-radius: 14px; }
+  .chart__tools { padding: 0.75rem; }
+  .counter { padding: 0.875rem 1rem; }
+  .size-table th, .size-table td { padding: 0.625rem 0.75rem; }
+  .size-table td:last-child { white-space: normal; }
+  .scroll-hint { display: block; }
+}
+
+.site-footer {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+/* The footer directory is the second, independent way to every tool (WCAG 2.4.5). The
+   links keep a full finger target and wrap into as many columns as the width allows. */
+.site-footer__title {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.site-footer__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.site-footer__tagline {
+  margin: 0;
+}
+
+/* Print view: only the generated pattern reaches the paper. The screen chrome, the
+   form and the explanation disappear, colours go black on white, and a round never
+   splits across two pages. */
+/* Stitch chart: palette, pencil modes and the paintable grid. Cells never shrink below
+   20px so a tap stays possible on a phone; a wide grid scrolls sideways instead. */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.chart__size {
+  max-width: 34rem;
+}
+
+.chart__tools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 34rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.chart__heading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.chart__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chart__modes legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.chart__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.chart__palette,
+.chart__symbols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chart__swatch {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--cell-color);
+  cursor: pointer;
+}
+
+.chart__swatch.is-selected {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chart__palette-actions,
+.chart__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.chart__new-color input {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.chart__save-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chart__link {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.chart__symbol {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.chart__symbol.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.button--quiet {
+  align-self: auto;
+  background: var(--surface-soft);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:disabled:hover {
+  filter: none;
+}
+
+/* The print heading and meta line exist for paper only. On screen the size form and the
+   status line already carry the same numbers. */
+.print-only {
+  display: none;
+}
+
+.chart__printable {
+  display: block;
+}
+
+.chart__stage {
+  max-width: 100%;
+  padding: 0.25rem;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Hint lines under the grid; the calculator hint provides the look. */
+.chart__grid-hint {
+  max-width: 34rem;
+}
+
+/* The keyboard help list: one key per row, its meaning beside it. */
+.shortcuts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 0.75rem;
+  max-width: 34rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.shortcuts dt,
+.shortcuts dd {
+  margin: 0;
+}
+
+.shortcuts__key {
+  display: inline-block;
+  min-width: 1.75rem;
+  padding: 0.125rem 0.4rem;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 0.35rem;
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--chart-w, 24), minmax(1.25rem, 1fr));
+  gap: 1px;
+  width: max-content;
+  min-width: 100%;
+  border: 1px solid var(--border);
+  background: var(--border);
+  touch-action: none;
+  user-select: none;
+}
+
+.chart__cell {
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: crosshair;
+}
+
+.chart__cell--painted {
+  background: var(--cell-color);
+}
+
+.chart__cell:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #ffffff;
+    --text: #000000;
+    --muted: #333333;
+    --border: #bbbbbb;
+    --accent-soft: #ffffff;
+    --shadow: none;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .site-footer,
+  .back,
+  .how,
+  .calc__fields,
+  .calc > .button,
+  [data-action="print"] {
+    display: none !important;
+  }
+
+  /* Nothing scrolls on paper, so the sideways hint would be a lie. */
+  .scroll-hint {
+    display: none !important;
+  }
+
+  #app {
+    max-width: none;
+    padding: 0;
+  }
+
+  .calc {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: #ffffff;
+  }
+
+  .printable {
+    color: #000000;
+  }
+
+  .printable__title {
+    margin: 0 0 0.15rem;
+    font-size: 15pt;
+  }
+
+  .printable__meta {
+    margin: 0 0 0.5rem;
+    color: #000000;
+  }
+
+  .calc__total,
+  .calc__hint {
+    color: #000000;
+  }
+
+  .calc__list {
+    gap: 0;
+    margin: 0.25rem 0;
+  }
+
+  .calc__list li {
+    padding: 0.1rem 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 10.5pt;
+    break-inside: avoid;
+  }
+
+  /* Stitch chart on paper: only the chart itself, with a small heading. Every tool,
+     palette, button and explanation disappears. */
+  .chart__size,
+  .chart__tools,
+  .chart__actions,
+  .chart__save,
+  .chart__export,
+  .chart > .calc__result,
+  .chart .how {
+    display: none !important;
+  }
+
+  .chart__printable {
+    display: block;
+    color: #000000;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .chart__print-title {
+    margin: 0 0 0.15rem;
+    font-size: 15pt;
+  }
+
+  .chart__print-meta {
+    margin: 0 0 0.5rem;
+    color: #000000;
+  }
+
+  .chart__stage {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .chart__grid {
+    width: 100%;
+    min-width: 0;
+    gap: 0;
+    border: 1px solid #000000;
+    background: #000000;
+  }
+
+  .chart__cell {
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+    background: #ffffff;
+    color: #000000;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .chart__cell--painted {
+    background: var(--cell-color);
+  }
+}
+
+/* Windows high-contrast mode removes shadows and overrides our palette. Surfaces that were
+   held apart by a shadow get a real system-coloured border, focus rings keep a colour the
+   user chose, and the two status markers that only changed colour gain a shape cue. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+
+  .chart__cell:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  .card,
+  .calc,
+  .counter,
+  .size-table,
+  .counter--active {
+    border-color: CanvasText;
+  }
+
+  .counter--active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .chart__symbol.is-selected {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* Readers who ask the system for more contrast get firmer edges and darker secondary text.
+   Both tokens feed every border and every muted label, so the two overrides reach the whole
+   interface without repeating each rule. The dark theme gets its own pair. */
+@media (prefers-contrast: more) {
+  :root {
+    --border: #8a7a70;
+    --border-strong: #5f4d44;
+    --muted: #4a3e37;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --border: #a39388;
+    --border-strong: #d9ccc2;
+    --muted: #ddd2c9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    transform: none !important;
+  }
+}

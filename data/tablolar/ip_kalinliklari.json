@@ -1,0 +1,113 @@
+{
+  "tur": "yarn-weights",
+  "birim": "mm",
+  "not": "Sekiz yaygın ip kalınlık sınıfı (0 lace – 7 jumbo) ve her sınıf için önerilen şiş/tığ aralığı. Aralıklar komşu sınıflarla bilerek örtüşür; jumbo sınıfının üst sınırı yoktur. Değerler ajan tarafından derlendi, kaynaklar arasında küçük farklar var; insan doğrulaması bekliyor.",
+  "kayitlar": [
+    {
+      "id": "lace",
+      "knitting": {
+        "min": 1.5,
+        "max": 2.25
+      },
+      "crochet": {
+        "min": 1.5,
+        "max": 2.25
+      },
+      "dogrulama": "ajan",
+      "category": 0
+    },
+    {
+      "id": "super-fine",
+      "knitting": {
+        "min": 2.25,
+        "max": 3.25
+      },
+      "crochet": {
+        "min": 2.25,
+        "max": 3.5
+      },
+      "dogrulama": "ajan",
+      "category": 1
+    },
+    {
+      "id": "fine",
+      "knitting": {
+        "min": 3.25,
+        "max": 3.75
+      },
+      "crochet": {
+        "min": 3.5,
+        "max": 4.5
+      },
+      "dogrulama": "ajan",
+      "category": 2
+    },
+    {
+      "id": "light",
+      "knitting": {
+        "min": 3.75,
+        "max": 4.5
+      },
+      "crochet": {
+        "min": 4.5,
+        "max": 5.5
+      },
+      "dogrulama": "ajan",
+      "category": 3
+    },
+    {
+      "id": "medium",
+      "knitting": {
+        "min": 4.5,
+        "max": 5.5
+      },
+      "crochet": {
+        "min": 5.5,
+        "max": 6.5
+      },
+      "dogrulama": "ajan",
+      "category": 4
+    },
+    {
+      "id": "bulky",
+      "knitting": {
+        "min": 5.5,
+        "max": 8
+      },
+      "crochet": {
+        "min": 6.5,
+        "max": 9
+      },
+      "dogrulama": "ajan",
+      "category": 5
+    },
+    {
+      "id": "super-bulky",
+      "knitting": {
+        "min": 8,
+        "max": 12.75
+      },
+      "crochet": {
+        "min": 9,
+        "max": 15
+      },
+      "dogrulama": "ajan",
+      "not": "Üst sınır kaynağa göre 12 mm ile 12,75 mm arasında değişiyor; emin değilim",
+      "category": 6
+    },
+    {
+      "id": "jumbo",
+      "knitting": {
+        "min": 12.75,
+        "max": null
+      },
+      "crochet": {
+        "min": 15,
+        "max": null
+      },
+      "dogrulama": "ajan",
+      "not": "Tığ alt sınırı 15 mm olarak alındı; bazı kaynaklar 12,75 mm diyor, emin değilim",
+      "category": 7
+    }
+  ]
+}
