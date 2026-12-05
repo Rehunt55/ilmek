@@ -2,7 +2,7 @@
 // No DOM and no service worker globals here, so Node tests can exercise everything.
 
 export const CACHE_PREFIX = 'ilmek-';
-export const CACHE_VERSION = 'v190';
+export const CACHE_VERSION = 'v191';
 
 const UNSAFE_VERSION = /[^a-z0-9.-]+/gi;
 

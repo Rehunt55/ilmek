@@ -42,19 +42,19 @@ export const TERM_PATHS = Object.freeze({
 // into the other two languages and shows the repeat structure and the end counts.
 export const EXAMPLE_PATTERNS = Object.freeze({
   'en-US': [
-    'Rnd 1: magic ring, 6 sc (6)',
+    'Rnd 1: magic ring, 12 sc (12)',
     'Rnd 2: *sc, inc* rep 6 times (18)',
     'Row 3: ch 1, turn, 18 sc (18)',
     'Rnd 4: *sc, dec* rep 6 times (12)',
   ].join('\n'),
   'en-GB': [
-    'Round 1: magic ring, 6 dc (6)',
+    'Round 1: magic ring, 12 dc (12)',
     'Round 2: *dc, inc* rep 6 times (18)',
     'Row 3: ch 1, turn, 18 dc (18)',
     'Round 4: *dc, dec* rep 6 times (12)',
   ].join('\n'),
   tr: [
-    'Tur 1: sihirli halka, 6 sık iğne (6)',
+    'Tur 1: sihirli halka, 12 sık iğne (12)',
     'Tur 2: *sık iğne, artırma* 6 kez tekrar (18)',
     'Sıra 3: 1 zincir, döndür, 18 sık iğne (18)',
     'Tur 4: *sık iğne, eksiltme* 6 kez tekrar (12)',
